@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>L'ENVERS — Autorisation</title>
+<style>body{font-family:system-ui,sans-serif;background:#0e0e10;color:#f2ede4;max-width:640px;margin:0 auto;padding:48px 16px;line-height:1.6}a{color:#e8b04a}</style>
+</head>
+<body>
+<h1>Autorisation TikTok</h1>
+<p id="msg">Transmission de l'autorisation à l'outil L'ENVERS sur votre ordinateur…</p>
+<script>
+  // Relais : TikTok exige une adresse de retour HTTPS. Cette page renvoie immédiatement le code
+  // (protégé par PKCE et par un "state" aléatoire) au programme local, sans rien stocker ni envoyer ailleurs.
+  var q = window.location.search;
+  if (q) {
+    window.location.replace("http://127.0.0.1:8765/callback" + q);
+  } else {
+    document.getElementById("msg").textContent = "Aucune autorisation à transmettre.";
+  }
+</script>
+</body>
+</html>
